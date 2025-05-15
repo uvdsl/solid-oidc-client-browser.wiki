@@ -158,7 +158,6 @@ The Session class automatically handles token refreshing and session timeout:
 
 ```typescript
 export interface ClientDetails {
-
 // either provide dereferencable client_id
   client_id?: string;
 // or for dynamic registration
