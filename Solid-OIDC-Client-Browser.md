@@ -27,11 +27,11 @@ Creates a new session instance.
 **Example:**
 ```typescript
 const session = new Session({
-// either provide
-  client_id: 'https://app.example/profile#app' // client_id that can be dereferenced to a client profile document
-// or for dynamic registration
   redirect_uris: ['https://app.example/callback'], // mandatory
-  client_name: 'My Application', // optional - see ClientDetails interface for more details
+  // if client profile document
+  client_id: 'https://app.example/profile#app', // client_id that can be dereferenced to a client profile document
+  // if dynamic registration
+  client_name: 'My Application' // optional - see ClientDetails interface below for more details
 }, {
   onSessionExpirationWarning: () => {
     console.warn('Your session is about to expire');
@@ -150,18 +150,15 @@ The Session class automatically handles token refreshing and session timeout:
 
 ### SessionOptions
 
-```typescript
-export interface SessionOptions {
-  onSessionExpirationWarning: () => void;
-}
-```
 
 ### ClientDetails
 
 ```typescript
 export interface ClientDetails {
   redirect_uris: string[];
-  client_id?: string; // Optional, for dynamic registration
+// either provide dereferencable client_id
+  client_id?: string;
+// or for dynamic registration, you can choose any or none of the following
   client_name?: string;
   client_uri?: string;
   logo_uri?: string;
@@ -172,6 +169,13 @@ export interface ClientDetails {
   software_version?: string;
 }
 ```
+
+```typescript
+export interface SessionOptions {
+  onSessionExpirationWarning: () => void;
+}
+```
+
 
 ## Advanced Usage
 
