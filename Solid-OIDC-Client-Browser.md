@@ -59,7 +59,8 @@ await session.login('https://idp.example', 'https://app.example/callback');
 #### `handleRedirectFromLogin(): Promise<void>`
 
 Processes the authentication response after redirect from the Identity Provider.
-Should be called on your redirect page to complete the authentication flow.
+In case the page reload was not actually a redirect, it tries to renew tokens using stored refresh tokens.
+If that does not work either, the session remains unauthenticated.
 
 **Example:**
 ```typescript
