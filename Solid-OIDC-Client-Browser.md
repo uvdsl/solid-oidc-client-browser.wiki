@@ -27,9 +27,11 @@ Creates a new session instance.
 **Example:**
 ```typescript
 const session = new Session({
-  redirect_uris: ['https://app.example/callback'],
-  client_name: 'My Application',
-  client_id: 'https://app.example' // Optional if using dynamic registration
+// either provide
+  client_id: 'https://app.example/profile#app' // client_id that can be dereferenced to a client profile document
+// or for dynamic registration
+  redirect_uris: ['https://app.example/callback'], // mandatory
+  client_name: 'My Application', // optional - see ClientDetails interface for more details
 }, {
   onSessionExpirationWarning: () => {
     console.warn('Your session is about to expire');
