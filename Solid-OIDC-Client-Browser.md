@@ -149,9 +149,6 @@ The Session class automatically handles token refreshing and session timeout:
 
 ## Interfaces
 
-### SessionOptions
-
-
 ### ClientDetails
 
 ```typescript
@@ -170,6 +167,8 @@ export interface ClientDetails {
   software_version?: string;
 }
 ```
+
+### SessionOptions
 
 ```typescript
 export interface SessionOptions {
