@@ -50,6 +50,8 @@ Initiates the login process by redirecting the user to their Identity Provider.
 - `idp`: URL of the user's Identity Provider
 - `redirect_uri`: URL where the user should be redirected after authentication
 
+Note: The `idp` needs to match issuer attribute of the IPD's configuration. This is the same as the `solid:oidcIssuer` in the WebId profiles.
+
 **Example:**
 ```typescript
 // Redirect user to their IdP for authentication
