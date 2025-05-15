@@ -173,30 +173,6 @@ export interface ClientDetails {
 }
 ```
 
-### SessionInformation
-
-```typescript
-export interface SessionInformation {
-  clientDetails: ClientDetails;
-  idpDetails?: IdentityProviderDetails;
-  tokenDetails?: TokenDetails;
-}
-```
-
-### TokenDetails
-
-```typescript
-export interface TokenDetails {
-  access_token: string;
-  id_token?: string;
-  refresh_token?: string;
-  scope?: string;
-  expires_in: number;  // Expiration time in seconds
-  token_type: string;
-  dpop_key_pair: GenerateKeyPairResult<KeyLike>;
-}
-```
-
 ## Advanced Usage
 
 ### Custom DPoP Payload
