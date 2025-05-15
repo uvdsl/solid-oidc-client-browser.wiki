@@ -56,9 +56,10 @@ Initiates the login process by redirecting the user to their Identity Provider.
 await session.login('https://idp.example', 'https://app.example/callback');
 ```
 
-Note: 
-The `idp` needs to match issuer attribute of the IPD's configuration. 
-This is the same as the `solid:oidcIssuer` in the WebId profiles.
+**Note:**  
+The `idp` paramter needs to match `issuer` attribute of the IPD's configuration.   
+For example, for [solidcommunity.net](https://solidcommunity.net/.well-known/openid-configuration) `https://solidcommunity.net/` is correct. Note the trailing slash!  
+This is the same as the `solid:oidcIssuer` value in WebId profiles. No issues to be expected here.    
 
 #### `handleRedirectFromLogin(): Promise<void>`
 
