@@ -15,7 +15,7 @@ The Session class manages the entire authentication lifecycle:
 ### Constructor
 
 ```typescript
-constructor(clientDetails?: ClientDetails, sessionOptions?: SessionOptions)
+new Session(clientDetails?: ClientDetails, sessionOptions?: SessionOptions)
 ```
 
 Creates a new session instance.
