@@ -1,4 +1,4 @@
-Version: 0.0.11
+Version: 0.1.0
 
 The `Session` class provides the functionality for handling authentication in browser-based applications that interact with Solid Pods using Solid OpenID Connect (Solid-OIDC) with DPoP-bound tokens.
 
@@ -11,13 +11,14 @@ The Session class manages the entire authentication lifecycle:
 - (Un-)Authenticated HTTP requests
 - Automatic token refresh
 - Session expiration handling
+- Session restoration
 
 ## API Reference
 
 ### Constructor
 
 ```typescript
-new Session(clientDetails?: ClientDetails, sessionOptions?: SessionOptions)
+new Session(clientDetails?: DereferencableIdClientDetails | DynamicRegistrationClientDetails, sessionOptions?: SessionOptions)
 ```
 
 Creates a new session instance.
@@ -28,12 +29,20 @@ Creates a new session instance.
 
 **Example:**
 ```typescript
+// Using dereferencable client ID
 const session = new Session({
-  // if client profile document
   client_id: 'https://app.example/profile#app', // client_id that can be dereferenced to a client profile document
-  // if dynamic registration
-  redirect_uris: ['https://app.example/callback'], // mandatory if no client_id provided
-  client_name: 'My Application' // optional - see ClientDetails interface below for more details
+}, {
+  onSessionExpirationWarning: () => {
+    console.warn('Your session is about to expire');
+    // Show UI notification to user
+  }
+});
+
+// OR using dynamic registration
+const session = new Session({
+  redirect_uris: ['https://app.example/callback'], // mandatory for dynamic registration
+  client_name: 'My Application' // optional
 }, {
   onSessionExpirationWarning: () => {
     console.warn('Your session is about to expire');
@@ -65,9 +74,8 @@ This is the same as the `solid:oidcIssuer` value in WebId profiles.
 
 #### `handleRedirectFromLogin(): Promise<void>`
 
-Processes the authentication response after redirect from the Identity Provider.
-In case the page reload was not actually a redirect, it tries to renew tokens using stored refresh tokens.
-If that does not work either, the session remains unauthenticated.
+Processes the authentication response after redirect from the identity provider.
+If there's no valid session after redirect, the session remains unauthenticated.
 
 **Example:**
 ```typescript
@@ -79,6 +87,25 @@ if (session.isActive) {
   // unauthentication session
 }
 ```
+
+#### `restore(): Promise<void>`
+
+Attempts to restore a previous session using stored refresh tokens without requiring user interaction.
+Silently fails if the session cannot be restored (e.g., if there was no previous session or the refresh token is invalid).
+
+**Example:**
+```typescript
+// Try to restore a previous session on application start
+await session.restore();
+if (session.isActive) {
+  // Session successfully restored
+  console.log(`Welcome back, ${session.webId}`);
+} else {
+  // No session could be restored, user needs to log in
+  // Show login UI
+}
+```
+
 
 #### `logout(): Promise<void>`
 
@@ -145,8 +172,7 @@ console.log(`Logged in as: ${session.webId}`);
 
 The Session class automatically handles token refreshing and session timeout:
 
-1. When a session is established, a timer is set:
-   - Token refresh timer (~90 seconds before expiration)
+1. When a session is established, a timer is set for token refresh (~90 seconds before expiration)
 
 2. The token refresh process attempts to use the refresh token to obtain new tokens without user interaction.
 
@@ -158,11 +184,18 @@ The Session class automatically handles token refreshing and session timeout:
 
 ### ClientDetails
 
+The client details can be provided in one of two formats:
+
+#### DereferencableIdClientDetails
 ```typescript
-export interface ClientDetails {
-// either provide dereferencable client_id
-  client_id?: string;
-// or for dynamic registration
+export interface DereferencableIdClientDetails {
+  client_id: string // A dereferencable client_id URI
+}
+```
+
+#### DynamicRegistrationClientDetails
+```typescript
+export interface DynamicRegistrationClientDetails {
   redirect_uris: string[]; // mandatory
   client_name?: string;
   client_uri?: string;
@@ -170,7 +203,7 @@ export interface ClientDetails {
   contacts?: string[];
   tos_uri?: string;
   policy_uri?: string;
-  software_id?: string;
+  software_id?: string; // not the `client id`!
   software_version?: string;
 }
 ```
@@ -185,6 +218,42 @@ export interface SessionOptions {
 
 
 ## Advanced Usage
+
+### Session Restoration Pattern
+
+The recommended pattern for session management:
+
+```typescript
+const session = new Session(clientDetails, sessionOptions);
+
+// Try to restore previous session on application start
+await session.restore();
+if (session.isActive) {
+  // Session was restored successfully
+  console.log(`Welcome back, ${session.webId}`);
+  // Continue with authenticated state
+} else {
+  // No session to restore, user needs to log in
+  // Show login UI
+}
+
+// Later, when user clicks login button:
+async function loginUser() {
+  await session.login('https://idp.example', 'https://app.example/callback');
+}
+
+// And on your callback/redirect page:
+async function handleCallback() {
+  await session.handleRedirectFromLogin();
+  if (session.isActive) {
+    // Authentication successful
+    // Redirect to application or update UI
+  } else {
+    // Authentication failed
+    // Show error or login form
+  }
+}
+```
 
 ### Custom DPoP Payload
 
