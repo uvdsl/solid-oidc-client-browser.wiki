@@ -1,4 +1,4 @@
-Version: 0.1.0
+Version: 0.2.0
 
 The `Session` class provides the functionality for handling authentication in browser-based applications that interact with Solid Pods using Solid OpenID Connect (Solid-OIDC) with DPoP-bound tokens.
 
@@ -13,7 +13,17 @@ The Session class manages the entire authentication lifecycle:
 - Session expiration handling
 - Session restoration
 
-## API Reference
+## Library Versions: `web` vs. `core`
+
+This library is published with two entry points to suit different needs. Understanding the difference is key to choosing the right one for your project.
+
+* **Default (`web`) Version**: This is the "batteries-included" version, recommended for most Single-Page Applications (SPAs) and Multi-Page Applications (MPAs). It includes a background Web Worker that automatically and reliably handles token refreshes, even in inactive browser tabs. When you `import { Session } from '@uvdsl/solid-oidc-client-browser'`, this is the version you get.
+
+* **`core` Version**: This is the foundational "engine" of the library. It contains all the core authentication logic but does not include any automatic token refreshing. This version is intended for advanced use cases where you need full control over the refresh lifecycle, such as building a browser extension. You access it via a specific import path.
+
+---
+
+## API Reference (`web` version)
 
 ### Constructor
 
@@ -283,4 +293,17 @@ const session = new Session(clientDetails, {
     }
   }
 });
+```
+
+### Using the Core Library (for Extensions and Custom Setups)
+
+For advanced scenarios like building a browser extension, you can import the `core` version of the library. The `SessionCore` class provides the same API as the default Session but does not perform automatic token refreshes. You are responsible for scheduling and calling session.restore() to refresh the token.
+
+Import:
+```ts
+import { 
+Session,         // the session interface
+SessionOptions,  // the session options to provide a database to the session
+SessionCore      // the core session implementation that you'd extend or use
+} from '@uvdsl/solid-oidc-client-browser/core';
 ```
