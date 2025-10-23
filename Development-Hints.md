@@ -3,7 +3,7 @@
 This guide explains how to solve a common setup issue when using @uvdsl/solid-oidc-client-browser in a Vite project.
 This guide focuses on how to correctly configure it in a Vite development environment.
 
-Note on Production Builds: This workaround is typically only necessary for development. When you run npm run build, Vite correctly bundles the worker, and the library's internal fallback (using import.meta.url) works as expected. However, providing the workerUrl as shown is safe for both development and production, making it the most robust solution.
+**Note on Production Builds.** This workaround is typically only necessary for development. When you run `npm run build`, Vite correctly bundles the worker, and the library's internal default (using `import.meta.url`) works as expected.
 
 ### Solving the Vite Development Server Error
 
