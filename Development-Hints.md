@@ -9,7 +9,7 @@ This guide focuses on how to correctly configure it in a Vite development enviro
 
 **The Problem.** When running your app in development mode (npm run dev), Vite's dev server can have trouble locating the worker script, especially since it resides within your node_modules directory. This often results in a 404 Not Found error when the application tries to load the worker.
 
-**The Solution.**To fix this, you must explicitly import the worker file as a URL using Vite's ?sharedworker&url suffix and pass this URL to the WebWorkerSession constructor.
+**The Solution.** To fix this, you must explicitly import the worker file as a URL using Vite's ?sharedworker&url suffix and pass this URL to the WebWorkerSession constructor.
 
 This is the recommended setup for all Vite-based applications.
 
