@@ -1,4 +1,4 @@
-# Welcome to @uvdsl/solid-oidc-client-browser
+# Welcome to `@uvdsl/solid-oidc-client-browser`
 
 A library for implementing Solid OpenID Connect (Solid-OIDC) authentication in browser applications. This library handles the complete authentication lifecycle with automatic token refresh, DPoP-bound tokens, and support for both Single-Page Applications (SPAs) and Multi-Page Applications (MPAs).
 
