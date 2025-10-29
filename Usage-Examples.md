@@ -291,24 +291,39 @@ I use [Vue](https://vuejs.org/) for my apps. If you want to see how this library
 
 Defining a `useSolidSession` composable e.g. located in `./composables/useSolidSession`
 ```ts
+import { DynamicRegistrationClientDetails, Session, SessionOptions } from "@uvdsl/solid-oidc-client-browser";
 import { reactive } from "vue";
-import { Session } from "@uvdsl/solid-oidc-client-browser";
 
-interface IuseSolidSession {
-  session: Session;
-}
 
-const session = reactive(new Session());
+const clientDetails: DynamicRegistrationClientDetails = {
+  redirect_uris: [window.location.href],
+  client_name: "uvdsl's Solid App Template"
+};
+
+const sessionOptions = {
+  onSessionStateChange: () => { state.isActive = session.isActive; state.webId = session.webId },
+  onSessionExpirationWarning: () => console.log("warning session will expire"),
+  onSessionExpiration: () => console.log("session will expired")
+} as SessionOptions
+
+const session = new Session(clientDetails, sessionOptions)
+const state = reactive({
+  isActive: session.isActive,
+  webId: session.webId
+});
 
 export const useSolidSession = () => {
-  return { session };
+  return {
+    state,
+    session,
+  }
 };
 ```
 
 Usage in a component, e.g. with a login button, logout button, ...
 ```ts
 import { useSolidSession } from './composables/useSolidSession';
-const { session, restoreSession } = useSolidSession();
+const { session, state } = useSolidSession();
 
 // call on a button click
 const redirect_uri = window.location.href;
@@ -321,7 +336,7 @@ session.handleRedirectFromLogin();
 // if no redirect, restore the session
 session.restore();
 // let's have a look if we have a session
-watch(() => session.isActive, () => console.log("Logged in:", session.webId), { immediate: true });
+watch(() => state.isActive, () => console.log("Logged in:", state.webId), { immediate: true });
 
 // call on a button click
 session.logout();
