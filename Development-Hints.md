@@ -8,7 +8,7 @@ This guide explains how to solve a common setup issue when using `@uvdsl/solid-o
 
 When running your app in development mode, dev servers can struggle to serve the worker script from `node_modules`, resulting in a **404 Not Found** error when the application tries to load the worker. This breaks automatic token refresh functionality.
 
-### Solution 1: Explicitly Import the Worker URL (Recommended)
+### Solution 1: Explicitly Import the Worker URL
 
 Most modern build tools support importing workers as URLs. Pass this URL to the Session constructor via the `workerUrl` option.
 
@@ -117,7 +117,7 @@ Most build tools offer a way to copy static assets during development. Look for:
 
 ### Which Solution Should I Use?
 
-- **Solution 1 (Import as URL)** is recommended for most projects as it's cleaner and doesn't require build configuration changes
+- **Solution 1 (Import as URL)** doesn't require build configuration changes
 - **Solution 2 (Copy worker file)** is useful if your build tool doesn't support worker URL imports or if you need more control over the worker's location
 
 Both solutions ensure the Web Worker is accessible during development while maintaining compatibility with production builds.
