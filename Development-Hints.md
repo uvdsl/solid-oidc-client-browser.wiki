@@ -28,9 +28,7 @@ const clientDetails = {
 // 3. Configure the session, passing the worker URL
 const sessionOptions: SessionOptions = {
   workerUrl: refreshWorkerUrl, // Pass the imported URL here
-  onSessionExpirationWarning: () => {
-    console.warn("Session is about to expire and automatic refresh has failed.");
-  }
+ // ... the remaining options
 };
 
 // 4. Create the session instance
