@@ -86,8 +86,8 @@ Works seamlessly with all major frameworks:
 
 ## Getting Help
 
-- **Issues**: Found a bug or have a feature request? [Open an issue](../../issues)
-- **Discussions**: Questions or want to share how you're using the library? [Start a discussion](../../discussions)
+- **Issues**: Found a bug or have a feature request? [Open an issue](../issues)
+- **Discussions**: Questions or want to share how you're using the library? [Start a discussion](../discussions)
 - **API Docs**: Detailed API documentation is available in the [API Reference](./API-Reference)
 
 ## Project Links
