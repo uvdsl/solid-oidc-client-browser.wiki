@@ -43,9 +43,17 @@ Creates a new session instance.
 const session = new Session({
   client_id: 'https://app.example/profile#app', // client_id that can be dereferenced to a client profile document
 }, {
+  onSessionStateChange: () => {
+    console.log('Session state changed');
+    // Update UI or trigger reactivity
+  },
   onSessionExpirationWarning: () => {
     console.warn('Your session is about to expire');
     // Show UI notification to user
+  },
+  onSessionExpiration: () => {
+    console.log('Session has expired');
+    // Handle session expiration
   }
 });
 
@@ -188,7 +196,7 @@ The Session class automatically handles token refreshing and session timeout:
 
 3. If token refresh fails, the `onSessionExpirationWarning` callback is triggered, allowing you to notify the user.
 
-4. When the session expires, it is automatically deactivated.
+4. When the session expires, the `onSessionExpiration` callback is triggered and the session is automatically deactivated.
 
 ## Interfaces
 
@@ -222,10 +230,16 @@ export interface DynamicRegistrationClientDetails {
 
 ```typescript
 export interface SessionOptions {
-  onSessionExpirationWarning: () => void;
+  onSessionStateChange?: () => void;
+  onSessionExpirationWarning?: () => void;
+  onSessionExpiration?: () => void;
+  workerUrl?: string | URL;
 }
 ```
-
+- `onSessionStateChange`: Callback triggered whenever the session state changes (login, logout, token refresh, etc.). This is particularly useful for reactivity frameworks like React or Vue where automatic reactivity on the session object may not work reliably after state changes.
+- `onSessionExpirationWarning`: Callback triggered when the session is about to expire, allowing you to notify the user or take preventive action.
+- `onSessionExpiration`: Callback triggered when the session has expired.
+- `workerUrl`: (Optional) Custom URL or path to the Web Worker script used for background token refresh. By default, the library uses its bundled worker, but you can provide a custom worker URL if needed for your deployment setup.
 
 ## Advanced Usage
 
@@ -246,6 +260,7 @@ if (session.isActive) {
   // No session to restore, user needs to log in
   // Show login UI
 }
+// alternatively, remember that you can use the onSessionStateChange callback
 
 // Later, when user clicks login button:
 async function loginUser() {
@@ -262,6 +277,42 @@ async function handleCallback() {
     // Authentication failed
     // Show error or login form
   }
+}
+```
+
+### Using with Reactivity Frameworks (React, Vue, etc.)
+
+
+When using the Session class with reactivity frameworks like React or Vue, automatic reactivity may not work after session state changes. To work around this, use the `onSessionStateChange` callback to manually trigger UI updates:
+
+#### Vue example
+```ts
+import { ref } from 'vue';
+
+const sessionActive = ref(false);
+
+const session = new Session(clientDetails, {
+  onSessionStateChange: () => {
+    // Manually trigger reactivity
+    sessionActive.value = session.isActive;
+  }
+});
+```
+
+#### React Example
+```ts
+import { useState, useEffect } from 'react';
+
+function useSession() {
+  const [sessionActive, setSessionActive] = useState(false);
+  const [session] = useState(() => new Session(clientDetails, {
+    onSessionStateChange: () => {
+      // Manually trigger reactivity
+      setSessionActive(session.isActive);
+    }
+  }));
+
+  return { session, sessionActive };
 }
 ```
 
@@ -291,7 +342,21 @@ const session = new Session(clientDetails, {
       // Trigger manual re-login
       performLogin();
     }
+  },
+  onSessionExpiration: () => {
+    // Session has expired
+    console.log('Your session has expired');
+    // Redirect to login page or show login modal
   }
+});
+```
+
+### Custom Worker URL
+
+If you need to serve the Web Worker from a custom location:
+```ts
+const session = new Session(clientDetails, {
+  workerUrl: '/custom-path/solid-oidc-worker.js'
 });
 ```
 
