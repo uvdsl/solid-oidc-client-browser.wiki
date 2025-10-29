@@ -92,13 +92,14 @@ Works seamlessly with all major frameworks:
 
 ## Project Links
 
-- 📦 [[npm package](https://www.npmjs.com/package/@uvdsl/solid-oidc-client-browser)](https://www.npmjs.com/package/@uvdsl/solid-oidc-client-browser)
-- 🔗 [[GitHub repository](https://github.com/uvdsl/solid-oidc-client-browser)](https://github.com/uvdsl/solid-oidc-client-browser)
-- 🌐 [[Solid Project](https://solidproject.org/)](https://solidproject.org/)
+- 🔗 [GitHub repository](https://github.com/uvdsl/solid-oidc-client-browser)
+- 📦 [npm package](https://www.npmjs.com/package/@uvdsl/solid-oidc-client-browser)
+- 🌐 [Solid Project](https://solidproject.org/)
+
 
 ## Related Libraries
 
-- **[[solid-requests](https://github.com/uvdsl/solid-requests)](https://github.com/uvdsl/solid-requests)**: Higher-level utilities for working with Solid resources (GET, POST, PUT, DELETE with proper LDP headers)
+- **[@uvdsl/solid-requests](https://github.com/uvdsl/solid-requests)**: Higher-level utilities for working with Solid resources (GET, POST, PUT, DELETE with proper LDP headers)
 
 ---
 
