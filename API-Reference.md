@@ -86,8 +86,7 @@ await session.login('https://idp.example', 'https://app.example/callback');
 ```
 
 **Note:**  
-The `idp` paramter needs to match `issuer` attribute of the IDP's configuration.   
-For example, for [solidcommunity.net](https://solidcommunity.net/.well-known/openid-configuration) `https://solidcommunity.net/` is correct. Note the trailing slash!  
+The `idp` paramter needs to match `issuer` attribute of the IDP's configuration.     
 This is the same as the `solid:oidcIssuer` value in WebId profiles.  
 
 #### `handleRedirectFromLogin(): Promise<void>`
@@ -190,7 +189,7 @@ console.log(`Logged in as: ${session.webId}`);
 
 The Session class automatically handles token refreshing and session timeout:
 
-1. When a session is established, a timer is set for token refresh (~90 seconds before expiration)
+1. When a session is established, a timer is set for token refresh (at 80% of token expiration time)
 
 2. The token refresh process attempts to use the refresh token to obtain new tokens without user interaction.
 
