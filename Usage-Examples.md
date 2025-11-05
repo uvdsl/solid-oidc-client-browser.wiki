@@ -251,8 +251,11 @@ Currently, your best option is version `0.1.3` which does not rely on a web work
             const Session = module.Session;
 
             const sessionOptions = {
-                onSessionExpirationWarning: () => {
+                onSessionStateChange: () => {
                     console.warn("Session state changed!");
+                    document.getElementById('webid').textContent = session.webId;
+                    document.getElementById('welcome-message').textContent =
+                        `State was updated.`;
                 },
                 onSessionExpirationWarning: () => {
                     console.warn("Session is about to expire!");
