@@ -46,14 +46,6 @@ const session = new Session({
   onSessionStateChange: () => {
     console.log('Session state changed');
     // Update UI or trigger reactivity
-  },
-  onSessionExpirationWarning: () => {
-    console.warn('Your session is about to expire');
-    // Show UI notification to user
-  },
-  onSessionExpiration: () => {
-    console.log('Session has expired');
-    // Handle session expiration
   }
 });
 
@@ -62,9 +54,9 @@ const session = new Session({
   redirect_uris: ['https://app.example/callback'], // mandatory for dynamic registration
   client_name: 'My Application' // optional
 }, {
-  onSessionExpirationWarning: () => {
-    console.warn('Your session is about to expire');
-    // Show UI notification to user
+  onSessionStateChange: () => {
+    console.log('Session state changed');
+    // Update UI or trigger reactivity
   }
 });
 ```
@@ -304,9 +296,9 @@ export interface DynamicRegistrationClientDetails {
 
 ```typescript
 export interface SessionOptions {
-  onSessionStateChange?: () => void;
-  onSessionExpirationWarning?: () => void;
-  onSessionExpiration?: () => void;
+  onSessionStateChange?: (event?: Event) => void;
+  onSessionExpirationWarning?: (event?: Event) => void;
+  onSessionExpiration?: (event?: Event) => void;
   workerUrl?: string | URL;
 }
 ```
@@ -356,39 +348,7 @@ async function handleCallback() {
 
 ### Using with Reactivity Frameworks (React, Vue, etc.)
 
-
-When using the Session class with reactivity frameworks like React or Vue, automatic reactivity may not work after session state changes. To work around this, use the `onSessionStateChange` callback to manually trigger UI updates:
-
-#### Vue example
-```ts
-import { ref } from 'vue';
-
-const sessionActive = ref(false);
-
-const session = new Session(clientDetails, {
-  onSessionStateChange: () => {
-    // Manually trigger reactivity
-    sessionActive.value = session.isActive;
-  }
-});
-```
-
-#### React Example
-```ts
-import { useState, useEffect } from 'react';
-
-function useSession() {
-  const [sessionActive, setSessionActive] = useState(false);
-  const [session] = useState(() => new Session(clientDetails, {
-    onSessionStateChange: () => {
-      // Manually trigger reactivity
-      setSessionActive(session.isActive);
-    }
-  }));
-
-  return { session, sessionActive };
-}
-```
+See [here](https://github.com/uvdsl/solid-oidc-client-browser/wiki/Usage-Examples#in-a-single-page-application-spa).
 
 ### Custom DPoP Payload
 
@@ -407,14 +367,18 @@ const response = await session.authFetch('https://pod.example/resource', {
 ### Handling Session Expiration
 
 ```typescript
+import { Session, SessionExpirationWarningDetail } from '@uvdsl/solid-oidc-client-browser';
+
 const session = new Session(clientDetails, {
-  onSessionExpirationWarning: () => {
-    // Show modal to user
-    const userWantsToStay = confirm("Your session is about to expire. Stay logged in?");
-    
-    if (userWantsToStay) {
-      // Trigger manual re-login
-      performLogin();
+  onSessionExpirationWarning: (event) => {
+    if (event instanceof CustomEvent) {
+      const { expires_in } = event.detail as SessionExpirationWarningDetail;
+      // Show modal to user
+      console.warn(`Session expiring in ${expires_in} seconds.`);
+      // e.g., showModal(`Your session is about to expire in ${expires_in} seconds. Stay logged in?`);
+      // if (userWantsToStay) {
+      //   performLogin();
+      // }
     }
   },
   onSessionExpiration: () => {
@@ -423,6 +387,7 @@ const session = new Session(clientDetails, {
     // Redirect to login page or show login modal
   }
 });
+
 ```
 
 ### Custom Worker URL
