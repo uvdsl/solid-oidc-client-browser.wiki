@@ -407,6 +407,7 @@ Import:
 ```ts
 import { 
 Session,         // the session interface
+SessionDatabase, // the session database interface to implement
 SessionOptions,  // the session options to provide a database to the session
 SessionCore      // the core session implementation that you'd extend or use
 } from '@uvdsl/solid-oidc-client-browser/core';
