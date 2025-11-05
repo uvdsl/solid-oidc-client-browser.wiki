@@ -1,7 +1,6 @@
 You can use this library along the lines of these examples:
 
-
-### in a Single Page Application (SPA)
+## in a Single Page Application (SPA)
 
 ### Vue
 I use [Vue](https://vuejs.org/) for my apps. If you want to see how this library is used in a Vue app, look at my [Solid App Template (Vue Edition)](https://github.com/uvdsl/solid-app-template-vue). It should (TM) work the same with the other frameworks. Here is a quick usage example:
@@ -213,12 +212,12 @@ You can use the `session` object in that store to let the store fetch (authentic
 
 
 
-### via CDN 
+## via CDN 
 
 Please note that loading a web worker script from a CDN is not allowed.
 Currently, your best option is version `0.1.3` which does not rely on a web worker.
 
-####in a simple HTML page with JavaScript
+#### in a simple HTML page with JavaScript
 
 ```html
 <!DOCTYPE html>
