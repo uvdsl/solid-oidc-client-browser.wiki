@@ -237,7 +237,7 @@ session.addEventListener(SessionEvents.STATE_CHANGE, (event: Event) => {
 
 ### Available Events
 
-| Event Name | `SessionEvents` Enum | Detail Interface | Callback |
+| Event Name | `SessionEvents` Enum | Detail Interface | SessionOptions |
 |------------|---------------------|------------------|----------|
 | **`sessionStateChange`** | `STATE_CHANGE` | `SessionStateChangeDetail` | `onSessionStateChange` |
 | **`sessionExpirationWarning`** | `EXPIRATION_WARNING` | `SessionExpirationWarningDetail` | `onSessionExpirationWarning` |
