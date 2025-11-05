@@ -1,4 +1,4 @@
-Version: 0.2.0
+Version: 0.2.1
 
 The `Session` class provides the functionality for handling authentication in browser-based applications that interact with Solid Pods using Solid OpenID Connect (Solid-OIDC) with DPoP-bound tokens.
 
