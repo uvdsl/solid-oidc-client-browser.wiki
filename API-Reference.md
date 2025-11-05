@@ -185,17 +185,92 @@ Returns the WebID of the authenticated user, or undefined if not authenticated.
 console.log(`Logged in as: ${session.webId}`);
 ```
 
-## Token Refresh and Session Management
+## Reacting to Session Changes
+
+The Session class extends `EventTarget` and provides two ways to react to session lifecycle events.
+
+### Session Lifecycle and Auto-Refresh
 
 The Session class automatically handles token refreshing and session timeout:
 
-1. When a session is established, a timer is set for token refresh (at 80% of token expiration time)
+1. When a session is established, a timer is set for token refresh (at 80% of token expiration time).
 
 2. The token refresh process attempts to use the refresh token to obtain new tokens without user interaction.
 
-3. If token refresh fails, the `onSessionExpirationWarning` callback is triggered, allowing you to notify the user.
+3. If token refresh fails, the **`sessionExpirationWarning`** event is fired, allowing you to notify the user.
 
-4. When the session expires, the `onSessionExpiration` callback is triggered and the session is automatically deactivated.
+4. When the session expires, the **`sessionExpiration`** event is fired and the session is automatically deactivated.
+
+5. When state changes (login, logout, refresh), the **`sessionStateChange`** event is fired.
+
+### Option 1: Callbacks (in Constructor)
+
+Pass callback functions directly in `SessionOptions`. This is convenient for simple use cases where one handler is sufficient.
+```ts
+import { Session, SessionStateChangeDetail, SessionExpirationWarningDetail } from '@uvdsl/solid-oidc-client-browser';
+
+const session = new Session(clientDetails, {
+  onSessionStateChange: (event) => {
+    if (event instanceof CustomEvent) {
+      const { isActive, webId } = event.detail as SessionStateChangeDetail;
+      console.log(`Session changed: ${isActive ? 'active' : 'inactive'}`, webId);
+    }
+  },
+  onSessionExpirationWarning: (event) => {
+    if (event instanceof CustomEvent) {
+      const { expires_in } = event.detail as SessionExpirationWarningDetail;
+      console.warn(`Session expiring in ${expires_in} seconds!`);
+    }
+  },
+  onSessionExpiration: () => {
+    console.log('Session expired');
+  }
+});
+```
+
+### Option 2: Event Listeners (Recommended for flexibility)
+
+Use `addEventListener` to attach multiple handlers or to dynamically add/remove handlers (e.g., inside React/Vue components).
+```ts
+import { Session, SessionEvents, SessionStateChangeDetail } from '@uvdsl/solid-oidc-client-browser';
+
+// Using the SessionEvents enum for type safety
+session.addEventListener(SessionEvents.STATE_CHANGE, (event: Event) => {
+  if (event instanceof CustomEvent) {
+    const { isActive, webId } = event.detail as SessionStateChangeDetail;
+    console.log(`Session is now ${isActive ? 'active' : 'inactive'}`);
+  }
+});
+```
+
+### Available Events
+
+| Event Name | `SessionEvents` Enum | Detail Interface | Callback |
+|------------|---------------------|------------------|----------|
+| **`sessionStateChange`** | `STATE_CHANGE` | `SessionStateChangeDetail` | `onSessionStateChange` |
+| **`sessionExpirationWarning`** | `EXPIRATION_WARNING` | `SessionExpirationWarningDetail` | `onSessionExpirationWarning` |
+| **`sessionExpiration`** | `EXPIRATION` | `null` | `onSessionExpiration` |
+
+### SessionEvents Enum
+```ts
+export enum SessionEvents {
+  STATE_CHANGE = 'sessionStateChange',
+  EXPIRATION_WARNING = 'sessionExpirationWarning',
+  EXPIRATION = 'sessionExpiration',
+}
+```
+
+### Event Detail Interfaces
+```ts
+export interface SessionStateChangeDetail {
+  isActive: boolean;
+  webId?: string;
+}
+
+export interface SessionExpirationWarningDetail {
+  expires_in: number; // seconds until expiration
+}
+```
 
 ## Interfaces
 
