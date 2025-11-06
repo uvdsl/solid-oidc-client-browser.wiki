@@ -212,10 +212,11 @@ You can use the `session` object in that store to let the store fetch (authentic
 
 
 
-## via CDN 
+## via CDN (strongly discouraged! only use for quick testing)
 
-Please note that loading a web worker script from a CDN is not allowed.
-Currently, your best option is version `0.1.3` which does not rely on a web worker.
+Please note the [corresponding security considerations](https://github.com/uvdsl/solid-oidc-client-browser/wiki/Security-Considerations#cdn-usage).
+Currently, your best option for playing around is version `0.1.3`.
+See also this [worker-related issue](https://github.com/uvdsl/solid-oidc-client-browser/issues/24).
 
 #### in a simple HTML page with JavaScript
 
