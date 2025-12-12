@@ -411,4 +411,8 @@ SessionDatabase, // the session database interface to implement
 SessionOptions,  // the session options to provide a database to the session
 SessionCore      // the core session implementation that you'd extend or use
 } from '@uvdsl/solid-oidc-client-browser/core';
+
+
+// and then to create a `/core` Session
+const session: Session = new SessionCore(clientDetails,sessionOptions);
 ```
