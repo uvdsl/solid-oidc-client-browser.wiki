@@ -1,4 +1,4 @@
-Version: 0.2.1
+Version: 0.2.2
 
 The `Session` class provides the functionality for handling authentication in browser-based applications that interact with Solid Pods using Solid OpenID Connect (Solid-OIDC) with DPoP-bound tokens.
 
@@ -296,12 +296,14 @@ export interface DynamicRegistrationClientDetails {
 
 ```typescript
 export interface SessionOptions {
+  database?: SessionDatabase;
   onSessionStateChange?: (event?: Event) => void;
   onSessionExpirationWarning?: (event?: Event) => void;
   onSessionExpiration?: (event?: Event) => void;
   workerUrl?: string | URL;
 }
 ```
+- `database`: The particular session database to be used. By default in the `web` version, this is instantiated by a `SessionIDB`, an IndexedDB-based implementation of the `SessionDatabase` interface from the `core` version.
 - `onSessionStateChange`: Callback triggered whenever the session state changes (login, logout, token refresh, etc.). This is particularly useful for reactivity frameworks like React or Vue where automatic reactivity on the session object may not work reliably after state changes.
 - `onSessionExpirationWarning`: Callback triggered when the session is about to expire, allowing you to notify the user or take preventive action.
 - `onSessionExpiration`: Callback triggered when the session has expired.
@@ -399,20 +401,26 @@ const session = new Session(clientDetails, {
 });
 ```
 
-### Using the Core Library (for Extensions and Custom Setups)
+## Using the `core` (for Extensions and Custom Setups)
 
 For advanced scenarios like building a browser extension, you can import the `core` version of the library. The `SessionCore` class provides the same API as the default Session but does not perform automatic token refreshes. You are responsible for scheduling and calling session.restore() to refresh the token.
 
 Import:
 ```ts
+import { SessionIDB } from '@uvdsl/solid-oidc-client-browser/web
 import { 
-Session,         // the session interface
-SessionDatabase, // the session database interface to implement
-SessionOptions,  // the session options to provide a database to the session
-SessionCore      // the core session implementation that you'd extend or use
+    Session,         // the session interface
+    SessionDatabase, // the session database interface to implement
+    SessionOptions,  // the session options to provide a database to the session
+    SessionCore      // the core session implementation that you'd extend or use
 } from '@uvdsl/solid-oidc-client-browser/core';
 
+const clientDetails = {
+  redirect_uris: ['https://app.example/callback'], // mandatory for dynamic registration
+  client_name: 'My Application' // optional
+};
+const sessionOptions = { database: new SessionIDB() };
 
 // and then to create a `/core` Session
-const session: Session = new SessionCore(clientDetails,sessionOptions);
+const session: Session = new SessionCore(clientDetails, sessionOptions);
 ```
