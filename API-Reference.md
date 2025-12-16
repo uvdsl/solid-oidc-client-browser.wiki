@@ -407,7 +407,7 @@ For advanced scenarios like building a browser extension, you can import the `co
 
 Import:
 ```ts
-import { SessionIDB } from '@uvdsl/solid-oidc-client-browser/web
+import { SessionIDB } from '@uvdsl/solid-oidc-client-browser/web';
 import { 
     Session,         // the session interface
     SessionDatabase, // the session database interface to implement
@@ -415,10 +415,14 @@ import {
     SessionCore      // the core session implementation that you'd extend or use
 } from '@uvdsl/solid-oidc-client-browser/core';
 
+// just some example ...
 const clientDetails = {
   redirect_uris: ['https://app.example/callback'], // mandatory for dynamic registration
   client_name: 'My Application' // optional
 };
+
+// if you want / need persistence, use a `SessionDatabase`!
+// for example `SessionIDB`, a IndexedDB-based implementation if IndexedDB is available in your context
 const sessionOptions = { database: new SessionIDB() };
 
 // and then to create a `/core` Session
