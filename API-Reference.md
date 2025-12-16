@@ -427,4 +427,7 @@ const sessionOptions = { database: new SessionIDB() };
 
 // and then to create a `/core` Session
 const session: Session = new SessionCore(clientDetails, sessionOptions);
+
+// to refresh tokens and thus to restore a session from the database, we suggest
+session.restore().catch(e => console.log(e.message));
 ```
