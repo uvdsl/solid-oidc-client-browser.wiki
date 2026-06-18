@@ -62,6 +62,7 @@ Examples showing how to integrate the library in different scenarios:
 ### 🛠️ [Development Hints](./Development-Hints)
 Common setup issues and their solutions, including:
 - **Web Worker URL Not Found**: How to configure your build tool (Vite, Webpack, Stencil) to properly load the refresh worker during development
+- **RFC 9207**: If you encounter an error along the lines of `Error: RFC 9207 - iss !== idp - null !== https://yourPodServerOrSimilar.org`, then please note the [Security Considerations](#Security) and see [#12](https://github.com/uvdsl/solid-oidc-client-browser/issues/12).
 
 ## Key Features
 
@@ -83,6 +84,9 @@ Works seamlessly with all major frameworks:
 - Secure token storage
 - Automatic token refresh
 - PKCE flow for public clients
+- Strict enforcement of RFC 9207
+
+Note: This library strictly enforces the presence of the `iss` (issuer) parameter in the authorization response, as defined by [RFC 9207](https://datatracker.ietf.org/doc/html/rfc9207). If an Identity Provider does not return this parameter alongside the authorization code, the client will reject the response. The strict enforcement policy in this library is intentionally designed to encourage server implementers across the ecosystem to adopt this security-critical control (see also [#12](https://github.com/uvdsl/solid-oidc-client-browser/issues/12) and [solid/solid-oidc#243](https://github.com/solid/solid-oidc/pull/243)). The following servers are known to implement RFC 9207: Community Solid Server (CSS) and Pivot, Node Solid Server (NSS) (as of v6), Enterprise Solid Server (ESS), TrinPod, and the PHP Solid Servers.
 
 ## Getting Help
 
