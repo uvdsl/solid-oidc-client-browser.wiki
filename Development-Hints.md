@@ -19,7 +19,7 @@ Most modern build tools support importing workers as URLs. Pass this URL to the 
 import { Session, SessionOptions } from '@uvdsl/solid-oidc-client-browser';
 
 // Explicitly import the worker URL using Vite's query suffix
-import refreshWorkerUrl from '@uvdsl/solid-oidc-client-browser/dist/RefreshWorker.js?sharedworker&url';
+import refreshWorkerUrl from '@uvdsl/solid-oidc-client-browser/RefreshWorker?sharedworker&url';
 
 const clientDetails = {
   // ... your client details
@@ -39,7 +39,7 @@ export const session = new Session(clientDetails, sessionOptions);
 import { Session, SessionOptions } from '@uvdsl/solid-oidc-client-browser';
 
 // Use Webpack's worker-loader or native Worker URL syntax
-import refreshWorkerUrl from '@uvdsl/solid-oidc-client-browser/dist/RefreshWorker.js';
+import refreshWorkerUrl from '@uvdsl/solid-oidc-client-browser/RefreshWorker';
 
 const sessionOptions: SessionOptions = {
   workerUrl: new URL(refreshWorkerUrl, import.meta.url),
